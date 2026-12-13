@@ -48,4 +48,38 @@ describe('Catálogo de ingredientes y recetas', () => {
       }
     }
   });
+
+  it('las cenas saludables no incluyen platos pesados de pasta, arroz o legumbres en grano', () => {
+    const heavyIds = new Set([
+      'pasta_espirales',
+      'espaguetis',
+      'arroz_redondo',
+      'arroz_basmati',
+      'garbanzos_cocidos',
+      'alubias_cocidas',
+      'lentejas_secas',
+    ]);
+
+    const healthyDinners = RECIPES.filter(
+      (r) => r.mealTypes.includes('dinner') && r.styles.includes('saludable')
+    );
+    expect(healthyDinners.length).toBeGreaterThanOrEqual(12);
+
+    for (const recipe of healthyDinners) {
+      const hasHeavy = recipe.ingredients.some((line) => heavyIds.has(line.ingredientId));
+      expect(hasHeavy, `Cena saludable pesada detectada: ${recipe.id}`).toBe(false);
+    }
+
+    const fastHealthyDinners = healthyDinners.filter((r) => r.styles.includes('rapida'));
+    const fastDinners = RECIPES.filter(
+      (r) => r.mealTypes.includes('dinner') && r.styles.includes('rapida')
+    );
+    const slowDinners = RECIPES.filter(
+      (r) => r.mealTypes.includes('dinner') && r.styles.includes('con_tiempo')
+    );
+
+    expect(fastHealthyDinners.length).toBeGreaterThanOrEqual(10);
+    expect(fastDinners.length).toBeGreaterThanOrEqual(12);
+    expect(slowDinners.length).toBeGreaterThanOrEqual(6);
+  });
 });
