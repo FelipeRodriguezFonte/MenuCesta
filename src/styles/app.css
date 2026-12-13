@@ -671,7 +671,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.45rem;
   padding: 0.65rem 0.5rem;
   min-width: 0;
@@ -687,13 +687,30 @@ dialog::backdrop {
 
   .meal-serving-row {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     padding: 0.5rem 0.75rem;
   }
 }
 
 .meal-serving-inactive {
-  opacity: 0.55;
+  opacity: 0.85;
+  border-style: dashed;
+}
+
+.meal-activate-pill {
+  border: 1px solid color-mix(in oklab, var(--brand) 35%, var(--border));
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.meal-activate-pill:hover {
+  background: color-mix(in oklab, var(--brand-soft) 75%, var(--brand) 25%);
 }
 
 .meal-serving-label {

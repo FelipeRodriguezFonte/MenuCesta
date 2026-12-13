@@ -266,6 +266,12 @@ export function SetupView({
                 ] as const
               ).map((row) => {
                 const Icon = row.icon;
+                const toggleKey =
+                  row.type === 'breakfast'
+                    ? 'includeBreakfast'
+                    : row.type === 'lunch'
+                    ? 'includeLunch'
+                    : 'includeDinner';
                 return (
                   <div
                     key={row.type}
@@ -298,6 +304,15 @@ export function SetupView({
                         +
                       </button>
                     </div>
+                    {!row.active && (
+                      <button
+                        type="button"
+                        className="meal-activate-pill"
+                        onClick={() => onUpdateConfig({ [toggleKey]: true })}
+                      >
+                        No incluido · Activar
+                      </button>
+                    )}
                   </div>
                 );
               })}
