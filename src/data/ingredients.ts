@@ -95,6 +95,20 @@ export const INGREDIENTS: IngredientCatalogItem[] = [
   { id: 'pan_barra', name: 'Pan de barra / rústico', aisle: 'Panadería', unit: 'ud', packSize: 2, packLabel: '2 barras', basePricePerPack: 1.40 },
   { id: 'pan_hamburguesa', name: 'Panecillos brioche / burger', aisle: 'Panadería', unit: 'ud', packSize: 4, packLabel: 'Bolsa 4 uds', basePricePerPack: 1.45 },
   { id: 'masa_pizza', name: 'Masa fresca de pizza / hojaldre', aisle: 'Panadería', unit: 'g', packSize: 380, packLabel: 'Rollo 380 g', basePricePerPack: 1.55 },
+
+  // Desayunos y variedad extra
+  { id: 'copos_avena', name: 'Copos de avena suaves', aisle: 'Despensa', unit: 'g', packSize: 500, packLabel: 'Bolsa 500 g', basePricePerPack: 1.15 },
+  { id: 'platano', name: 'Plátanos', aisle: 'Frutería', unit: 'ud', packSize: 6, packLabel: 'Manojo 6 uds', basePricePerPack: 1.65 },
+  { id: 'manzana', name: 'Manzanas', aisle: 'Frutería', unit: 'ud', packSize: 6, packLabel: 'Bolsa 6 uds', basePricePerPack: 1.85 },
+  { id: 'naranja', name: 'Naranjas de mesa', aisle: 'Frutería', unit: 'ud', packSize: 6, packLabel: 'Malla 6 uds', basePricePerPack: 2.15 },
+  { id: 'frutos_rojos', name: 'Arándanos / frutos rojos', aisle: 'Frutería', unit: 'g', packSize: 150, packLabel: 'Tarrina 150 g', basePricePerPack: 1.95 },
+  { id: 'miel', name: 'Miel natural', aisle: 'Despensa', unit: 'g', packSize: 350, packLabel: 'Bote 350 g', basePricePerPack: 2.45 },
+  { id: 'cacao_canela', name: 'Cacao puro y canela', aisle: 'Despensa', unit: 'g', packSize: 150, packLabel: 'Bote 150 g', basePricePerPack: 1.85 },
+  { id: 'queso_crema', name: 'Queso crema ligero', aisle: 'Lácteos y huevos', unit: 'g', packSize: 200, packLabel: 'Tarrina 200 g', basePricePerPack: 1.45 },
+  { id: 'pavo_lonchas', name: 'Pechuga de pavo en lonchas', aisle: 'Carnicería', unit: 'g', packSize: 200, packLabel: 'Pack 200 g', basePricePerPack: 1.95 },
+  { id: 'cafe_molido', name: 'Café molido natural', aisle: 'Despensa', unit: 'g', packSize: 250, packLabel: 'Paquete 250 g', basePricePerPack: 2.35 },
+  { id: 'trucha_fresca', name: 'Filetes / truchas limpias', aisle: 'Pescadería', unit: 'g', packSize: 500, packLabel: 'Bandeja 500 g', basePricePerPack: 4.35 },
+  { id: 'caballa_lata', name: 'Filetes de caballa / sardinillas', aisle: 'Despensa', unit: 'g', packSize: 240, packLabel: 'Pack 2x120 g', basePricePerPack: 2.15 },
 ];
 
 export const INGREDIENT_BY_ID: Record<string, IngredientCatalogItem> = Object.fromEntries(

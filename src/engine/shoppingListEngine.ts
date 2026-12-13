@@ -96,10 +96,10 @@ export function buildShoppingList(params: {
 
   // Step 1 (Rule #1): Aggregate & deduplicate all ingredients FIRST by ingredientId
   // Sort slots chronologically first so usedInMeals order is deterministic regardless of input slot order.
+  const mealRank: Record<string, number> = { breakfast: 0, lunch: 1, dinner: 2 };
   const orderedSlots = [...slots].sort((a, b) => {
     if (a.dayIndex !== b.dayIndex) return a.dayIndex - b.dayIndex;
-    if (a.mealType === b.mealType) return 0;
-    return a.mealType === 'lunch' ? -1 : 1;
+    return (mealRank[a.mealType] ?? 9) - (mealRank[b.mealType] ?? 9);
   });
 
   const aggregated = new Map<
@@ -117,7 +117,13 @@ export function buildShoppingList(params: {
 
     if (slot.recipeId && RECIPE_BY_ID[slot.recipeId]) {
       const recipe = RECIPE_BY_ID[slot.recipeId];
-      const mealTag = `${slot.dayLabel} (${slot.mealType === 'lunch' ? 'Comida' : 'Cena'} · ${servings}p): ${recipe.name}`;
+      const mealTypeText =
+        slot.mealType === 'breakfast'
+          ? 'Desayuno'
+          : slot.mealType === 'lunch'
+          ? 'Comida'
+          : 'Cena';
+      const mealTag = `${slot.dayLabel} (${mealTypeText} · ${servings}p): ${recipe.name}`;
 
       for (const line of recipe.ingredients) {
         const ingredient = INGREDIENT_BY_ID[line.ingredientId];

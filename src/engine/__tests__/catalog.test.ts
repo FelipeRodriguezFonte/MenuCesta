@@ -82,4 +82,16 @@ describe('Catálogo de ingredientes y recetas', () => {
     expect(fastDinners.length).toBeGreaterThanOrEqual(12);
     expect(slowDinners.length).toBeGreaterThanOrEqual(6);
   });
+
+  it('tiene cobertura suficiente de desayunos en todos los estilos', () => {
+    const breakfasts = RECIPES.filter((r) => r.mealTypes.includes('breakfast'));
+    expect(breakfasts.length).toBeGreaterThanOrEqual(12);
+
+    expect(breakfasts.filter((r) => r.styles.includes('saludable')).length).toBeGreaterThanOrEqual(8);
+    expect(breakfasts.filter((r) => r.styles.includes('rapida')).length).toBeGreaterThanOrEqual(8);
+    expect(breakfasts.filter((r) => r.styles.includes('con_tiempo')).length).toBeGreaterThanOrEqual(4);
+    expect(
+      breakfasts.filter((r) => r.styles.includes('saludable') && r.styles.includes('rapida')).length
+    ).toBeGreaterThanOrEqual(6);
+  });
 });

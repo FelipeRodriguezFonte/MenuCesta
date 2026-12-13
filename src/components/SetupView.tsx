@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import {
   CalendarDays,
+  Check,
   Clock,
+  Coffee,
   Euro,
   HeartPulse,
+  Moon,
   Plus,
   Sparkles,
   Store,
+  Sun,
   Trash2,
   Users,
   Utensils,
@@ -87,13 +91,19 @@ export function SetupView({
 }: SetupViewProps) {
   const [newMarketName, setNewMarketName] = useState('');
 
-  const turnsPerDay = (config.includeLunch ? 1 : 0) + (config.includeDinner ? 1 : 0);
+  const turnsPerDay =
+    (config.includeBreakfast ? 1 : 0) +
+    (config.includeLunch ? 1 : 0) +
+    (config.includeDinner ? 1 : 0);
   const totalMeals = config.daysCount * turnsPerDay;
   const costPerPersonMeal =
     totalMeals > 0 && config.defaultServings > 0
       ? config.budgetEur / (totalMeals * config.defaultServings)
       : 0;
 
+  const selectedMarkets = supermarkets.filter((m) =>
+    config.selectedSupermarketIds.includes(m.id)
+  );
   const hasAIReady = aiConfig.provider !== 'local' && aiConfig.apiKey.trim().length > 0;
 
   const handleAddMarket = (e: React.FormEvent) => {
@@ -106,18 +116,45 @@ export function SetupView({
 
   return (
     <section aria-label="Configuración del menú y presupuesto">
+      <div className="setup-hero">
+        <div>
+          <h2 className="setup-hero-title">Tu semana, a tu presupuesto y sin improvisar</h2>
+          <p className="setup-hero-sub">
+            Elige comensales, presupuesto, turnos (desayuno, comida o cena) y tus supermercados.
+          </p>
+        </div>
+        <div className="hero-pills">
+          <span className="hero-pill">
+            <Users size={14} /> {config.defaultServings} pers.
+          </span>
+          <span className="hero-pill">
+            <Euro size={14} /> {config.budgetEur.toFixed(0)} €
+          </span>
+          <span className="hero-pill">
+            <CalendarDays size={14} /> {config.daysCount} días · {totalMeals} turnos
+          </span>
+          <span className="hero-pill">
+            <Store size={14} />{' '}
+            {selectedMarkets.map((m) => m.name).slice(0, 2).join(', ')}
+            {selectedMarkets.length > 2 ? ` +${selectedMarkets.length - 2}` : ''}
+          </span>
+        </div>
+      </div>
+
       <div className="setup-grid">
         {/* Comensales */}
         <div className="card">
           <div className="card-head">
-            <div>
-              <h2 className="card-title">
+            <div className="card-title-row">
+              <div className="card-icon" aria-hidden="true">
                 <Users size={18} />
-                Comensales por defecto
-              </h2>
-              <p className="card-desc">
-                Por defecto 4 personas en cada comida/cena. Luego puedes cambiar cada plato por separado.
-              </p>
+              </div>
+              <div>
+                <h2 className="card-title">Comensales por defecto</h2>
+                <p className="card-desc">
+                  4 personas por defecto. Ajustable luego en cada desayuno, comida o cena.
+                </p>
+              </div>
             </div>
             <div className="stepper" role="group" aria-label="Número de comensales por defecto">
               <button
@@ -161,14 +198,16 @@ export function SetupView({
         {/* Presupuesto */}
         <div className="card">
           <div className="card-head">
-            <div>
-              <h2 className="card-title">
+            <div className="card-title-row">
+              <div className="card-icon card-icon-warm" aria-hidden="true">
                 <Euro size={18} />
-                Presupuesto total
-              </h2>
-              <p className="card-desc">
-                Sale a ~{costPerPersonMeal.toFixed(2)} € por persona y comida ({totalMeals} turnos).
-              </p>
+              </div>
+              <div>
+                <h2 className="card-title">Presupuesto total</h2>
+                <p className="card-desc">
+                  Sale a ~{costPerPersonMeal.toFixed(2)} € por persona y turno ({totalMeals} turnos).
+                </p>
+              </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <input
@@ -205,12 +244,16 @@ export function SetupView({
         {/* Días y turnos */}
         <div className="card">
           <div className="card-head">
-            <div>
-              <h2 className="card-title">
+            <div className="card-title-row">
+              <div className="card-icon card-icon-amber" aria-hidden="true">
                 <CalendarDays size={18} />
-                Días y turnos
-              </h2>
-              <p className="card-desc">Elige cuántos días planificar y si incluyes comidas y cenas.</p>
+              </div>
+              <div>
+                <h2 className="card-title">Días y turnos</h2>
+                <p className="card-desc">
+                  Elige los días y si quieres desayunos, comidas o cenas.
+                </p>
+              </div>
             </div>
             <div className="stepper" role="group" aria-label="Días a planificar">
               <button
@@ -236,24 +279,38 @@ export function SetupView({
             <button
               type="button"
               className="chip"
+              aria-pressed={config.includeBreakfast}
+              onClick={() => {
+                if (config.includeBreakfast && turnsPerDay <= 1) return;
+                onUpdateConfig({ includeBreakfast: !config.includeBreakfast });
+              }}
+            >
+              <Coffee size={15} />
+              Desayunos
+            </button>
+            <button
+              type="button"
+              className="chip"
               aria-pressed={config.includeLunch}
               onClick={() => {
-                if (config.includeLunch && !config.includeDinner) return;
+                if (config.includeLunch && turnsPerDay <= 1) return;
                 onUpdateConfig({ includeLunch: !config.includeLunch });
               }}
             >
-              ☀️ Comidas
+              <Sun size={15} />
+              Comidas
             </button>
             <button
               type="button"
               className="chip"
               aria-pressed={config.includeDinner}
               onClick={() => {
-                if (config.includeDinner && !config.includeLunch) return;
+                if (config.includeDinner && turnsPerDay <= 1) return;
                 onUpdateConfig({ includeDinner: !config.includeDinner });
               }}
             >
-              🌙 Cenas
+              <Moon size={15} />
+              Cenas
             </button>
             {[5, 7, 14].map((d) => (
               <button
@@ -272,14 +329,16 @@ export function SetupView({
         {/* Estilo de cocina */}
         <div className="card">
           <div className="card-head">
-            <div>
-              <h2 className="card-title">
+            <div className="card-title-row">
+              <div className="card-icon" aria-hidden="true">
                 <HeartPulse size={18} />
-                Estilo de cocina
-              </h2>
-              <p className="card-desc">
-                Puedes combinar varios (ej. Rápida + Saludable o Rápida + Equilibrado) y ajustar cada plato luego.
-              </p>
+              </div>
+              <div>
+                <h2 className="card-title">Estilo de cocina</h2>
+                <p className="card-desc">
+                  Combina varios (ej. Rápida + Saludable o Rápida + Equilibrado).
+                </p>
+              </div>
             </div>
           </div>
           <div className="chip-group">
@@ -297,6 +356,7 @@ export function SetupView({
                 >
                   <Icon size={15} />
                   {opt.label}
+                  {pressed && <Check size={14} />}
                 </button>
               );
             })}
@@ -309,14 +369,16 @@ export function SetupView({
         {/* Supermercados */}
         <div className="card card-full">
           <div className="card-head">
-            <div>
-              <h2 className="card-title">
+            <div className="card-title-row">
+              <div className="card-icon" aria-hidden="true">
                 <Store size={18} />
-                Supermercados donde vas a comprar
-              </h2>
-              <p className="card-desc">
-                Selecciona uno o varios. Compararemos precios de cada sección y agruparemos la lista.
-              </p>
+              </div>
+              <div>
+                <h2 className="card-title">Supermercados donde vas a comprar</h2>
+                <p className="card-desc">
+                  Selecciona uno o varios. Compararemos precios de cada sección y agruparemos la lista.
+                </p>
+              </div>
             </div>
             <div className="chip-group">
               <button

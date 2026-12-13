@@ -17,6 +17,7 @@ export function createInitialState(): AppState {
     defaultServings: 4,
     budgetEur: 85,
     daysCount: 7,
+    includeBreakfast: false,
     includeLunch: true,
     includeDinner: true,
     defaultStyles: ['equilibrado'],

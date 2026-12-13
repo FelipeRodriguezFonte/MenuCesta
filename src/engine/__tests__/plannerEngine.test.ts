@@ -6,6 +6,7 @@ import {
   generateMealPlan,
   getEffectiveServings,
   getEffectiveStyles,
+  getPrimaryIngredientFamily,
   RECIPE_BY_ID,
 } from '../plannerEngine';
 
@@ -13,6 +14,7 @@ const baseConfig: PlannerConfig = {
   defaultServings: 4,
   budgetEur: 95,
   daysCount: 7,
+  includeBreakfast: false,
   includeLunch: true,
   includeDinner: true,
   defaultStyles: ['equilibrado'],
@@ -155,11 +157,69 @@ describe('plannerEngine', () => {
     ).toBe(true);
   });
 
+  it('incluye desayunos cuando includeBreakfast=true ordenados breakfast -> lunch -> dinner', () => {
+    const res = generateMealPlan({
+      config: { ...baseConfig, includeBreakfast: true },
+      supermarkets: DEFAULT_SUPERMARKETS,
+      seed: 4,
+    });
+
+    expect(res.slots).toHaveLength(21);
+    expect(res.slots[0].mealType).toBe('breakfast');
+    expect(res.slots[1].mealType).toBe('lunch');
+    expect(res.slots[2].mealType).toBe('dinner');
+    expect(res.slots.every((s) => s.recipeId !== null)).toBe(true);
+    expect(res.items.length).toBeGreaterThan(0);
+  });
+
+  it('ADVERSA: la merluza (fresca+congelada) ni ningún pescado concreto se repite más de 1 vez en 7 días con presupuestos ajustados', () => {
+    const budgets = [55, 70, 85];
+    const stylePresets: PlannerConfig['defaultStyles'][] = [
+      ['equilibrado'],
+      ['saludable'],
+      ['saludable', 'rapida'],
+    ];
+
+    for (const budgetEur of budgets) {
+      for (const defaultStyles of stylePresets) {
+        for (let seed = 1; seed <= 5; seed += 1) {
+          const res = generateMealPlan({
+            config: { ...baseConfig, budgetEur, defaultStyles },
+            supermarkets: DEFAULT_SUPERMARKETS,
+            seed,
+          });
+
+          const fishCounts = new Map<string, number>();
+          for (const slot of res.slots) {
+            if (!slot.enabled || slot.mealType === 'breakfast' || !slot.recipeId) continue;
+            const recipe = RECIPE_BY_ID[slot.recipeId];
+            const fam = getPrimaryIngredientFamily(recipe);
+            if (
+              ['merluza', 'salmon', 'bacalao', 'dorada', 'trucha', 'calamares', 'gambas', 'caballa'].includes(
+                fam
+              )
+            ) {
+              fishCounts.set(fam, (fishCounts.get(fam) ?? 0) + 1);
+            }
+          }
+
+          for (const [fam, count] of fishCounts.entries()) {
+            expect(
+              count,
+              `Pescado repetido (${fam}: ${count}x) con budget=${budgetEur}, styles=${defaultStyles.join('+')}, seed=${seed}`
+            ).toBeLessThanOrEqual(1);
+          }
+        }
+      }
+    }
+  });
+
   it('ADVERSA: entradas límite (0, negativos, NaN, sin supermercados, estilos vacíos) sanean sin NaN ni excepciones', () => {
     const corruptedConfig = {
       defaultServings: Number.NaN,
       budgetEur: -20,
       daysCount: 99,
+      includeBreakfast: false,
       includeLunch: false,
       includeDinner: false,
       defaultStyles: [] as PlannerConfig['defaultStyles'],

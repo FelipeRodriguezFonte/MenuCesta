@@ -4,10 +4,13 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
+  Coffee,
   Lock,
+  Moon,
   Power,
   RefreshCw,
   Shuffle,
+  Sun,
   Unlock,
   Users,
 } from 'lucide-react';
@@ -38,6 +41,36 @@ const STYLE_LABELS: Record<MealStyle, string> = {
   saludable: 'Saludable',
   rapida: 'Rápida',
   con_tiempo: 'Con tiempo',
+};
+
+const STYLE_BADGE_CLASS: Record<MealStyle, string> = {
+  saludable: 'badge badge-brand',
+  rapida: 'badge badge-amber',
+  con_tiempo: 'badge badge-warm',
+};
+
+const MEAL_META: Record<
+  'breakfast' | 'lunch' | 'dinner',
+  { label: string; cardClass: string; pillClass: string; icon: typeof Coffee }
+> = {
+  breakfast: {
+    label: 'Desayuno',
+    cardClass: 'meal-card-breakfast',
+    pillClass: 'meal-type-pill meal-type-breakfast',
+    icon: Coffee,
+  },
+  lunch: {
+    label: 'Comida',
+    cardClass: 'meal-card-lunch',
+    pillClass: 'meal-type-pill meal-type-lunch',
+    icon: Sun,
+  },
+  dinner: {
+    label: 'Cena',
+    cardClass: 'meal-card-dinner',
+    pillClass: 'meal-type-pill meal-type-dinner',
+    icon: Moon,
+  },
 };
 
 function encodeSlotStyles(styles: MealStyle[] | null): string {
@@ -78,23 +111,31 @@ export function MenuView({
   return (
     <section aria-label="Menú semanal planificado">
       {/* Budget & audit summary */}
-      <div className="budget-strip">
-        <div className="stat-box">
-          <span className="stat-label">Compra estimada (envases)</span>
-          <span className="stat-value">{audit.payablePackTotal.toFixed(2)} €</span>
+      <div className="budget-panel">
+        <div className="budget-strip">
+          <div className="stat-box">
+            <span className="stat-label">Compra estimada (envases)</span>
+            <span className="stat-value">{audit.payablePackTotal.toFixed(2)} €</span>
+          </div>
+          <div className="stat-box">
+            <span className="stat-label">Tu presupuesto</span>
+            <span className="stat-value">{audit.targetBudget.toFixed(2)} €</span>
+          </div>
+          <div className="stat-box">
+            <span className="stat-label">Consumo real en platos</span>
+            <span className="stat-value">{audit.consumedTotal.toFixed(2)} €</span>
+          </div>
+          <div className="stat-box">
+            <span className="stat-label">Ahorro despensa</span>
+            <span className="stat-value">{audit.pantrySavings.toFixed(2)} €</span>
+          </div>
         </div>
-        <div className="stat-box">
-          <span className="stat-label">Tu presupuesto</span>
-          <span className="stat-value">{audit.targetBudget.toFixed(2)} €</span>
-        </div>
-        <div className="stat-box">
-          <span className="stat-label">Consumo real en platos</span>
-          <span className="stat-value">{audit.consumedTotal.toFixed(2)} €</span>
-        </div>
-        <div className="stat-box">
-          <span className="stat-label">Ahorro despensa</span>
-          <span className="stat-value">{audit.pantrySavings.toFixed(2)} €</span>
-        </div>
+        <progress
+          className="progress-bar"
+          max={Math.max(1, audit.targetBudget)}
+          value={Math.min(audit.targetBudget, audit.payablePackTotal)}
+          aria-label="Uso del presupuesto"
+        />
       </div>
 
       {audit.warnings.length > 0 ? (
@@ -175,15 +216,18 @@ export function MenuView({
                 const estCost = recipe
                   ? estimateRecipeCostForServings(recipe, servings, activeMarkets, customPrices)
                   : custom?.estimatedCost ?? 0;
+                const mealMeta = MEAL_META[slot.mealType];
+                const MealIcon = mealMeta.icon;
 
                 return (
                   <div
                     key={slot.id}
-                    className={`meal-card ${slot.enabled ? '' : 'meal-card-disabled'}`}
+                    className={`meal-card ${mealMeta.cardClass} ${slot.enabled ? '' : 'meal-card-disabled'}`}
                   >
                     <div className="meal-card-top">
-                      <span className="meal-type-label">
-                        {slot.mealType === 'lunch' ? '☀️ Comida' : '🌙 Cena'}
+                      <span className={mealMeta.pillClass}>
+                        <MealIcon size={13} />
+                        {mealMeta.label}
                       </span>
                       <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center', flexWrap: 'wrap' }}>
                         {slot.enabled && (recipe || custom) && (
@@ -209,9 +253,9 @@ export function MenuView({
                               custom?.description ??
                               'Pulsa "Cambiar plato" para elegir una receta.'}
                           </p>
-                          <div className="chip-group" style={{ marginTop: '0.4rem' }}>
+                          <div className="chip-group" style={{ marginTop: '0.5rem' }}>
                             {displayStyles.map((st) => (
-                              <span key={st} className="badge">
+                              <span key={st} className={STYLE_BADGE_CLASS[st]}>
                                 {STYLE_LABELS[st]}
                               </span>
                             ))}
@@ -223,7 +267,7 @@ export function MenuView({
                           <div
                             className="stepper stepper-sm"
                             role="group"
-                            aria-label={`Comensales para ${slot.dayLabel} ${slot.mealType === 'lunch' ? 'Comida' : 'Cena'}`}
+                            aria-label={`Comensales para ${slot.dayLabel} ${mealMeta.label}`}
                           >
                             <button
                               type="button"
@@ -272,9 +316,9 @@ export function MenuView({
                           )}
 
                           <select
-                            aria-label={`Estilo para ${slot.dayLabel} ${slot.mealType === 'lunch' ? 'Comida' : 'Cena'}`}
+                            aria-label={`Estilo para ${slot.dayLabel} ${mealMeta.label}`}
                             className="select"
-                            style={{ width: 'auto', padding: '0.28rem 0.5rem', fontSize: '0.82rem' }}
+                            style={{ width: 'auto', padding: '0.32rem 1.85rem 0.32rem 0.65rem', fontSize: '0.82rem' }}
                             value={encodeSlotStyles(slot.styleOverrides)}
                             onChange={(e) => {
                               const nextStyles = decodeSlotStyles(e.target.value);
@@ -301,7 +345,7 @@ export function MenuView({
                             {(recipe || custom) && (
                               <button
                                 type="button"
-                                className="btn-ghost"
+                                className="btn-ghost btn-ghost-accent"
                                 onClick={() => onOpenRecipe(slot.id)}
                               >
                                 <BookOpen size={15} />

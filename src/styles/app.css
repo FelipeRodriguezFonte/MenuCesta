@@ -1,51 +1,84 @@
 :root {
   color-scheme: light dark;
 
-  --bg-light: #f8f6f2;
-  --bg-dark: #121513;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --bg-light: #faf7f2;
+  --bg-dark: #0f1411;
   --surface-light: #ffffff;
-  --surface-dark: #1b201d;
-  --surface-muted-light: #f0ece4;
-  --surface-muted-dark: #252b27;
-  --text-light: #1a211c;
-  --text-dark: #f2f4f1;
-  --text-muted-light: #5a655e;
-  --text-muted-dark: #aab5ae;
-  --border-light: #e2ddd3;
-  --border-dark: #2f3832;
+  --surface-dark: #18201b;
+  --surface-muted-light: #f2ede3;
+  --surface-muted-dark: #222b25;
+  --surface-elevated-light: #fdfbf7;
+  --surface-elevated-dark: #1d2621;
 
-  --brand-light: #1b6b45;
-  --brand-dark: #5ee09b;
+  --text-light: #17201a;
+  --text-dark: #f2f5f1;
+  --text-muted-light: #57645c;
+  --text-muted-dark: #a6b3ab;
+  --border-light: #e4ddd0;
+  --border-dark: #2c3831;
+
+  --brand-light: #15623e;
+  --brand-dark: #56dc98;
+  --brand-hover-light: #104e31;
+  --brand-hover-dark: #74e6ad;
   --brand-text-light: #ffffff;
-  --brand-text-dark: #092516;
-  --brand-soft-light: #e6f3ec;
-  --brand-soft-dark: #143625;
+  --brand-text-dark: #072213;
+  --brand-soft-light: #e3f2ea;
+  --brand-soft-dark: #123624;
 
-  --accent-warm-light: #c85a32;
-  --accent-warm-dark: #f08c65;
-  --warn-bg-light: #fff4eb;
-  --warn-bg-dark: #342117;
-  --warn-border-light: #f3c4a6;
-  --warn-border-dark: #753c20;
-  --ok-bg-light: #e9f6ee;
-  --ok-bg-dark: #143121;
+  --warm-light: #c7512b;
+  --warm-dark: #f18a67;
+  --warm-soft-light: #fbece6;
+  --warm-soft-dark: #381e15;
+
+  --breakfast-light: #9e5808;
+  --breakfast-dark: #f3b352;
+  --breakfast-soft-light: #fdf2e0;
+  --breakfast-soft-dark: #342510;
+
+  --dinner-light: #355070;
+  --dinner-dark: #8fb3e6;
+  --dinner-soft-light: #eaf0f7;
+  --dinner-soft-dark: #192636;
+
+  --warn-bg-light: #fff3ea;
+  --warn-bg-dark: #352015;
+  --warn-border-light: #f0bc99;
+  --warn-border-dark: #7a3e20;
+  --ok-bg-light: #e6f5ec;
+  --ok-bg-dark: #123121;
 
   --bg: var(--bg-light);
   --surface: var(--surface-light);
   --surface-muted: var(--surface-muted-light);
+  --surface-elevated: var(--surface-elevated-light);
   --text: var(--text-light);
   --text-muted: var(--text-muted-light);
   --border: var(--border-light);
   --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
   --brand-text: var(--brand-text-light);
   --brand-soft: var(--brand-soft-light);
-  --accent-warm: var(--accent-warm-light);
+  --accent-warm: var(--warm-light);
+  --warm-soft: var(--warm-soft-light);
+  --breakfast: var(--breakfast-light);
+  --breakfast-soft: var(--breakfast-soft-light);
+  --dinner: var(--dinner-light);
+  --dinner-soft: var(--dinner-soft-light);
   --warn-bg: var(--warn-bg-light);
   --warn-border: var(--warn-border-light);
   --ok-bg: var(--ok-bg-light);
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
-  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.08);
-  --radius: 16px;
+
+  --shadow-xs: 0 1px 2px rgb(23 32 26 / 0.04);
+  --shadow-sm: 0 2px 6px rgb(23 32 26 / 0.05), 0 1px 2px rgb(23 32 26 / 0.03);
+  --shadow-md: 0 10px 28px rgb(23 32 26 / 0.08), 0 2px 6px rgb(23 32 26 / 0.04);
+  --shadow-lg: 0 18px 42px rgb(23 32 26 / 0.14);
+
+  --radius: 20px;
+  --radius-md: 14px;
   --radius-sm: 10px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -56,18 +89,28 @@
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
     --surface-muted: var(--surface-muted-dark);
+    --surface-elevated: var(--surface-elevated-dark);
     --text: var(--text-dark);
     --text-muted: var(--text-muted-dark);
     --border: var(--border-dark);
     --brand: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
     --brand-text: var(--brand-text-dark);
     --brand-soft: var(--brand-soft-dark);
-    --accent-warm: var(--accent-warm-dark);
+    --accent-warm: var(--warm-dark);
+    --warm-soft: var(--warm-soft-dark);
+    --breakfast: var(--breakfast-dark);
+    --breakfast-soft: var(--breakfast-soft-dark);
+    --dinner: var(--dinner-dark);
+    --dinner-soft: var(--dinner-soft-dark);
     --warn-bg: var(--warn-bg-dark);
     --warn-border: var(--warn-border-dark);
     --ok-bg: var(--ok-bg-dark);
-    --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.28);
-    --shadow-md: 0 12px 28px rgb(0 0 0 / 0.42);
+
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.25);
+    --shadow-sm: 0 4px 12px rgb(0 0 0 / 0.28);
+    --shadow-md: 0 12px 30px rgb(0 0 0 / 0.42);
+    --shadow-lg: 0 20px 48px rgb(0 0 0 / 0.58);
   }
 }
 
@@ -76,13 +119,20 @@
     --bg: light-dark(var(--bg-light), var(--bg-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
     --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
     --text: light-dark(var(--text-light), var(--text-dark));
     --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
     --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
     --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
     --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
-    --accent-warm: light-dark(var(--accent-warm-light), var(--accent-warm-dark));
+    --accent-warm: light-dark(var(--warm-light), var(--warm-dark));
+    --warm-soft: light-dark(var(--warm-soft-light), var(--warm-soft-dark));
+    --breakfast: light-dark(var(--breakfast-light), var(--breakfast-dark));
+    --breakfast-soft: light-dark(var(--breakfast-soft-light), var(--breakfast-soft-dark));
+    --dinner: light-dark(var(--dinner-light), var(--dinner-dark));
+    --dinner-soft: light-dark(var(--dinner-soft-light), var(--dinner-soft-dark));
     --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
     --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
     --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
@@ -102,12 +152,17 @@ html {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 420px at 15% -80px, color-mix(in oklab, var(--brand) 10%, transparent), transparent 70%),
+    radial-gradient(ellipse 65% 360px at 90% -60px, color-mix(in oklab, var(--accent-warm) 9%, transparent), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.5;
   min-height: 100dvh;
   accent-color: var(--brand);
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -120,6 +175,14 @@ textarea {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
 /* Native <dialog> modal scroll containment (Modern Web Guidance) */
@@ -130,23 +193,24 @@ dialog:modal {
   background: var(--surface);
   color: var(--text);
   padding: 0;
-  width: min(94vw, 620px);
-  max-height: min(88dvh, 760px);
-  box-shadow: var(--shadow-md);
+  width: min(94vw, 640px);
+  max-height: min(88dvh, 780px);
+  box-shadow: var(--shadow-lg);
   margin: auto;
 }
 
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgb(0 0 0 / 0.5);
-  backdrop-filter: blur(4px);
+  background: rgb(10 16 12 / 0.54);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .dialog-shell {
   display: flex;
   flex-direction: column;
-  max-height: min(88dvh, 760px);
+  max-height: min(88dvh, 780px);
 }
 
 .dialog-header {
@@ -154,32 +218,35 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.35rem;
   border-bottom: 1px solid var(--border);
+  background: var(--surface-elevated);
 }
 
 .dialog-title {
   margin: 0;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
 }
 
 .dialog-body {
-  padding: 1.15rem 1.25rem;
+  padding: 1.25rem 1.35rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.05rem;
 }
 
 /* Fallback styling for browsers without accent-color */
 @supports not (accent-color: auto) {
   input[type='checkbox'].brand-check {
-    width: 1.15rem;
-    height: 1.15rem;
+    width: 1.2rem;
+    height: 1.2rem;
     border: 2px solid var(--brand);
-    border-radius: 4px;
+    border-radius: 5px;
     background: var(--surface);
   }
   input[type='range'] {
@@ -214,59 +281,68 @@ dialog::backdrop {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: calc(0.65rem + var(--safe-top)) 1rem 0.65rem;
+  background: color-mix(in oklab, var(--surface) 84%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  padding: calc(0.7rem + var(--safe-top)) 1.15rem 0.7rem;
 }
 
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .brand-lockup {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
 .brand-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--brand);
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 75%, #0d3b24));
   color: var(--brand-text);
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px color-mix(in oklab, var(--brand) 28%, transparent);
 }
 
 .brand-name {
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0;
+  line-height: 1.15;
 }
 
 .brand-sub {
   font-size: 0.78rem;
+  font-weight: 500;
   color: var(--text-muted);
-  margin: 0;
+  margin: 0.1rem 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .desktop-tabs {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
   background: var(--surface-muted);
-  padding: 0.25rem;
+  padding: 0.3rem;
   border-radius: 999px;
+  border: 1px solid var(--border);
 }
 
 .tab-btn {
@@ -276,16 +352,21 @@ dialog::backdrop {
   border: 0;
   background: transparent;
   color: var(--text-muted);
-  padding: 0.5rem 0.95rem;
+  padding: 0.52rem 1.05rem;
   border-radius: 999px;
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 0.88rem;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
 }
 
 .tab-btn[aria-selected='true'] {
   background: var(--surface);
-  color: var(--text);
+  color: var(--brand);
+  font-weight: 700;
   box-shadow: var(--shadow-sm);
 }
 
@@ -299,31 +380,37 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   min-width: 40px;
   min-height: 40px;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.15s ease, transform 0.12s ease;
 }
 
 .icon-btn:hover {
   background: var(--surface-muted);
 }
 
-.main-content {
-  flex: 1;
-  max-width: 1120px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 1.15rem 1rem 2.5rem;
+.icon-btn:active {
+  transform: scale(0.97);
 }
 
-/* Mobile bottom tab bar */
+.main-content {
+  flex: 1;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.4rem 1.15rem 3rem;
+}
+
+/* Mobile floating capsule tabbar */
 .mobile-tabbar {
   display: none;
 }
@@ -334,22 +421,24 @@ dialog::backdrop {
   }
 
   .main-content {
-    padding: 0.9rem 0.85rem calc(5.2rem + var(--safe-bottom));
+    padding: 1rem 0.9rem calc(6.2rem + var(--safe-bottom));
   }
 
   .mobile-tabbar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: calc(0.6rem + var(--safe-bottom));
     z-index: 30;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--border);
-    padding: 0.35rem 0.5rem calc(0.4rem + var(--safe-bottom));
+    background: color-mix(in oklab, var(--surface) 90%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 0.35rem;
+    box-shadow: var(--shadow-lg);
   }
 
   .mobile-tab-btn {
@@ -363,21 +452,76 @@ dialog::backdrop {
     color: var(--text-muted);
     font-size: 0.74rem;
     font-weight: 600;
-    padding: 0.35rem 0.25rem;
-    border-radius: 12px;
-    position: relative;
+    padding: 0.45rem 0.25rem;
+    border-radius: 16px;
+    transition: background-color 0.16s ease, color 0.16s ease;
   }
 
   .mobile-tab-btn[aria-selected='true'] {
     color: var(--brand);
+    background: var(--brand-soft);
+    font-weight: 700;
   }
+}
+
+/* Hero Banner in Setup */
+.setup-hero {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--brand) 10%, var(--surface)),
+    color-mix(in oklab, var(--accent-warm) 8%, var(--surface))
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.setup-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.setup-hero-sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-xs);
 }
 
 /* Cards & Grid */
 .setup-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.05rem;
 }
 
 @media (max-width: 760px) {
@@ -390,7 +534,7 @@ dialog::backdrop {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.1rem;
+  padding: 1.2rem;
   box-shadow: var(--shadow-sm);
 }
 
@@ -402,22 +546,47 @@ dialog::backdrop {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  gap: 0.85rem;
+  margin-bottom: 0.95rem;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.card-icon-warm {
+  background: var(--warm-soft);
+  color: var(--accent-warm);
+}
+
+.card-icon-amber {
+  background: var(--breakfast-soft);
+  color: var(--breakfast);
 }
 
 .card-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  letter-spacing: -0.01em;
 }
 
 .card-desc {
-  margin: 0.2rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
@@ -425,60 +594,98 @@ dialog::backdrop {
 .stepper {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
   background: var(--surface-muted);
-  padding: 0.3rem;
+  padding: 0.25rem;
   border-radius: 999px;
+  border: 1px solid var(--border);
 }
 
 .stepper-sm {
-  gap: 0.35rem;
-  padding: 0.18rem;
+  gap: 0.25rem;
+  padding: 0.16rem;
 }
 
 .stepper-btn {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   display: grid;
   place-items: center;
+  transition: background-color 0.12s ease, transform 0.1s ease;
+}
+
+.stepper-btn:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.stepper-btn:active {
+  transform: scale(0.92);
 }
 
 .stepper-sm .stepper-btn {
   width: 28px;
   height: 28px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .stepper-val {
-  min-width: 2.2rem;
+  min-width: 2.1rem;
   text-align: center;
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-weight: 800;
+  font-size: 1.04rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .stepper-sm .stepper-val {
-  min-width: 1.7rem;
-  font-size: 0.85rem;
+  min-width: 1.8rem;
+  font-size: 0.84rem;
 }
 
-.input,
-.select {
+.input {
   width: 100%;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-elevated);
   border-radius: var(--radius-sm);
-  padding: 0.55rem 0.75rem;
-  font-size: 0.95rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.94rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 16%, transparent);
+  outline: none;
 }
 
 .input-inline {
   width: auto;
-  min-width: 5.5rem;
+  min-width: 5.2rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2357645c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 14px;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .range-row {
@@ -489,33 +696,44 @@ dialog::backdrop {
 
 .range-row input[type='range'] {
   flex: 1;
+  cursor: pointer;
 }
 
 /* Chips & Pills */
 .chip-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   border: 1px solid var(--border);
-  background: var(--surface-muted);
+  background: var(--surface-elevated);
   color: var(--text);
-  padding: 0.5rem 0.85rem;
+  padding: 0.48rem 0.85rem;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chip:hover {
+  border-color: color-mix(in oklab, var(--brand) 45%, var(--border));
+}
+
+.chip:active {
+  transform: scale(0.97);
 }
 
 .chip[aria-pressed='true'] {
   background: var(--brand-soft);
   border-color: var(--brand);
-  color: var(--text);
+  color: var(--brand);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 25%, transparent);
 }
 
 .chip-dot {
@@ -529,12 +747,13 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 700;
   background: var(--surface-muted);
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .badge-brand {
@@ -543,8 +762,18 @@ dialog::backdrop {
 }
 
 .badge-warm {
-  background: var(--warn-bg);
+  background: var(--warm-soft);
   color: var(--accent-warm);
+}
+
+.badge-amber {
+  background: var(--breakfast-soft);
+  color: var(--breakfast);
+}
+
+.badge-dinner {
+  background: var(--dinner-soft);
+  color: var(--dinner);
 }
 
 /* Primary Buttons */
@@ -554,13 +783,22 @@ dialog::backdrop {
   justify-content: center;
   gap: 0.5rem;
   border: 0;
-  background: var(--brand);
+  background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 82%, #0a3520));
   color: var(--brand-text);
-  padding: 0.8rem 1.25rem;
-  border-radius: 12px;
+  padding: 0.82rem 1.35rem;
+  border-radius: 14px;
   font-weight: 700;
-  font-size: 0.98rem;
-  box-shadow: var(--shadow-sm);
+  font-size: 0.96rem;
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--brand) 26%, transparent);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
 }
 
 .btn-primary:disabled {
@@ -576,10 +814,20 @@ dialog::backdrop {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  padding: 0.7rem 1.05rem;
-  border-radius: 12px;
+  padding: 0.72rem 1.1rem;
+  border-radius: 14px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-muted);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
 }
 
 .btn-ghost {
@@ -587,13 +835,14 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
-  padding: 0.35rem 0.55rem;
-  border-radius: 8px;
+  padding: 0.38rem 0.62rem;
+  border-radius: 10px;
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-ghost:hover {
@@ -601,23 +850,37 @@ dialog::backdrop {
   color: var(--text);
 }
 
+.btn-ghost-accent {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.btn-ghost-accent:hover {
+  background: color-mix(in oklab, var(--brand-soft) 75%, var(--brand) 25%);
+  color: var(--brand);
+}
+
 .cta-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.85rem;
   align-items: center;
   justify-content: space-between;
-  margin-top: 1rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 /* Banners */
 .banner {
-  border-radius: var(--radius-sm);
-  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  padding: 0.88rem 1.05rem;
   font-size: 0.88rem;
+  font-weight: 500;
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
+  gap: 0.68rem;
   border: 1px solid var(--border);
 }
 
@@ -628,15 +891,24 @@ dialog::backdrop {
 
 .banner-ok {
   background: var(--ok-bg);
-  border-color: color-mix(in srgb, var(--brand) 35%, var(--border));
+  border-color: color-mix(in oklab, var(--brand) 32%, var(--border));
 }
 
 /* Budget Summary Strip */
+.budget-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.05rem 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
 .budget-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin-bottom: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 @media (max-width: 720px) {
@@ -646,37 +918,40 @@ dialog::backdrop {
 }
 
 .stat-box {
-  background: var(--surface);
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  padding: 0.72rem 0.9rem;
 }
 
 .stat-label {
   font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-muted);
   display: block;
 }
 
 .stat-value {
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
   display: block;
   margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Menu Day Cards */
 .days-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.15rem;
 }
 
 .day-section {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 1.1rem;
   box-shadow: var(--shadow-sm);
 }
 
@@ -684,22 +959,26 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .day-title {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .day-slots-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0.85rem;
 }
 
-@media (max-width: 740px) {
+@media (max-width: 640px) {
   .day-slots-grid {
     grid-template-columns: 1fr;
   }
@@ -707,17 +986,37 @@ dialog::backdrop {
 
 .meal-card {
   border: 1px solid var(--border);
-  background: var(--bg);
-  border-radius: 12px;
-  padding: 0.85rem;
+  background: var(--surface-elevated);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  justify-content: space-between;
+  gap: 0.7rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.meal-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.meal-card-breakfast {
+  border-top: 3px solid var(--breakfast);
+}
+
+.meal-card-lunch {
+  border-top: 3px solid var(--brand);
+}
+
+.meal-card-dinner {
+  border-top: 3px solid var(--dinner);
 }
 
 .meal-card-disabled {
-  opacity: 0.65;
+  opacity: 0.62;
   border-style: dashed;
+  border-top-width: 1px;
 }
 
 .meal-card-top {
@@ -727,25 +1026,46 @@ dialog::backdrop {
   gap: 0.5rem;
 }
 
-.meal-type-label {
-  font-size: 0.75rem;
+.meal-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.meal-type-breakfast {
+  background: var(--breakfast-soft);
+  color: var(--breakfast);
+}
+
+.meal-type-lunch {
+  background: var(--brand-soft);
   color: var(--brand);
+}
+
+.meal-type-dinner {
+  background: var(--dinner-soft);
+  color: var(--dinner);
 }
 
 .meal-title {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
 }
 
 .meal-desc {
-  margin: 0;
+  margin: 0.28rem 0 0;
   font-size: 0.83rem;
   color: var(--text-muted);
+  line-height: 1.42;
 }
 
 .meal-controls {
@@ -753,7 +1073,7 @@ dialog::backdrop {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  padding-top: 0.45rem;
+  padding-top: 0.6rem;
   border-top: 1px solid var(--border);
 }
 
@@ -769,7 +1089,7 @@ dialog::backdrop {
 .shopping-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.65rem;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1rem;
@@ -780,7 +1100,7 @@ dialog::backdrop {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.95rem;
   box-shadow: var(--shadow-sm);
 }
 
@@ -788,7 +1108,7 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
+  padding: 0.82rem 1.1rem;
   background: var(--surface-muted);
   font-weight: 700;
   font-size: 0.95rem;
@@ -797,14 +1117,19 @@ dialog::backdrop {
 .shopping-item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.75rem;
+  gap: 0.8rem;
   align-items: start;
-  padding: 0.75rem 1rem;
+  padding: 0.82rem 1.1rem;
   border-top: 1px solid var(--border);
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.shopping-item:hover {
+  background: var(--surface-elevated);
 }
 
 .shopping-item-checked {
-  opacity: 0.55;
+  opacity: 0.52;
 }
 
 .shopping-item-checked .shopping-item-name {
@@ -819,37 +1144,29 @@ dialog::backdrop {
 .shopping-item-meta {
   font-size: 0.8rem;
   color: var(--text-muted);
-  margin-top: 0.15rem;
+  margin-top: 0.18rem;
 }
 
 .shopping-item-right {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
 .price-pill {
   border: 1px solid var(--border);
   background: var(--surface-muted);
-  border-radius: 8px;
-  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  padding: 0.25rem 0.58rem;
   font-weight: 700;
   font-size: 0.84rem;
-}
-
-.small-check-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  cursor: pointer;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-bar {
   width: 100%;
-  height: 8px;
+  height: 9px;
   border-radius: 999px;
   accent-color: var(--brand);
 }
@@ -857,7 +1174,7 @@ dialog::backdrop {
 .add-manual-form {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 0.8fr auto;
-  gap: 0.5rem;
+  gap: 0.55rem;
   align-items: end;
 }
 
@@ -873,15 +1190,32 @@ dialog::backdrop {
 
 .toast {
   position: fixed;
-  bottom: calc(5rem + var(--safe-bottom));
+  bottom: calc(5.5rem + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 50;
   background: var(--text);
   color: var(--surface);
-  padding: 0.65rem 1rem;
+  padding: 0.68rem 1.15rem;
   border-radius: 999px;
   font-size: 0.86rem;
   font-weight: 600;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (forced-colors: active) {
+  .card,
+  .meal-card,
+  .day-section,
+  .shopping-group,
+  .chip,
+  .btn-primary,
+  .btn-secondary {
+    border: 1px solid CanvasText;
+  }
+  .chip[aria-pressed='true'],
+  .tab-btn[aria-selected='true'],
+  .mobile-tab-btn[aria-selected='true'] {
+    outline: 2px solid Highlight;
+  }
 }

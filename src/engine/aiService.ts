@@ -362,7 +362,12 @@ export function buildAIPrompt(params: {
     .map((s) => ({
       slotId: s.id,
       day: s.dayLabel,
-      mealType: s.mealType === 'lunch' ? 'comida' : 'cena',
+      mealType:
+        s.mealType === 'breakfast'
+          ? 'desayuno'
+          : s.mealType === 'lunch'
+          ? 'comida'
+          : 'cena',
       servings: getEffectiveServings(s, config),
       styles: getEffectiveStyles(s, config),
     }));

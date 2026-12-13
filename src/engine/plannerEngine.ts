@@ -107,9 +107,10 @@ export function normalizeConfig(
       ? roundMoney(Math.min(2000, raw.budgetEur))
       : 85;
   const daysCount = clampDaysCount(raw?.daysCount);
+  const includeBreakfast = raw?.includeBreakfast ?? false;
   let includeLunch = raw?.includeLunch ?? true;
-  let includeDinner = raw?.includeDinner ?? true;
-  if (!includeLunch && !includeDinner) {
+  const includeDinner = raw?.includeDinner ?? true;
+  if (!includeBreakfast && !includeLunch && !includeDinner) {
     includeLunch = true;
   }
 
@@ -124,6 +125,7 @@ export function normalizeConfig(
     defaultServings,
     budgetEur,
     daysCount,
+    includeBreakfast,
     includeLunch,
     includeDinner,
     defaultStyles,
@@ -144,6 +146,7 @@ export function createDefaultSlots(
   }
 
   const mealTypes: MealType[] = [];
+  if (config.includeBreakfast) mealTypes.push('breakfast');
   if (config.includeLunch) mealTypes.push('lunch');
   if (config.includeDinner) mealTypes.push('dinner');
 
@@ -204,6 +207,23 @@ export function getEffectiveStyles(slot: MealSlot, config: PlannerConfig): MealS
   const hasRapida = tags.includes('rapida');
   const hasConTiempo = tags.includes('con_tiempo');
   const isWeekend = slot.dayIndex % 7 >= 5;
+
+  if (slot.mealType === 'breakfast') {
+    if (tags.length === 1 && hasEquilibrado) {
+      return isWeekend ? ['saludable', 'con_tiempo'] : ['saludable', 'rapida'];
+    }
+    if (hasRapida && hasConTiempo) {
+      const base: MealStyle = isWeekend ? 'con_tiempo' : 'rapida';
+      return hasSaludable ? ['saludable', base] : [base];
+    }
+    if (hasEquilibrado && hasRapida) return ['saludable', 'rapida'];
+    if (hasEquilibrado && hasSaludable) {
+      return isWeekend ? ['saludable', 'con_tiempo'] : ['saludable', 'rapida'];
+    }
+    if (hasEquilibrado && hasConTiempo) return ['saludable', 'con_tiempo'];
+    const explicitBreakfast = CANONICAL_MEAL_STYLES.filter((s) => tags.includes(s));
+    return explicitBreakfast.length > 0 ? explicitBreakfast : ['saludable', 'rapida'];
+  }
 
   if (tags.length === 1 && hasEquilibrado) {
     if (isWeekend) {
@@ -273,6 +293,67 @@ export function estimateRecipeCostForServings(
   return roundMoney(total);
 }
 
+const PRIMARY_FAMILY_MAP: Array<[string, string]> = [
+  ['merluza_fresca', 'merluza'],
+  ['merluza_congelada', 'merluza'],
+  ['salmon', 'salmon'],
+  ['bacalao', 'bacalao'],
+  ['dorada', 'dorada'],
+  ['trucha_fresca', 'trucha'],
+  ['calamares', 'calamares'],
+  ['gambas_peladas', 'gambas'],
+  ['caballa_lata', 'caballa'],
+  ['atun_lata', 'atun'],
+  ['ternera_guisar', 'ternera'],
+  ['carne_picada_mixta', 'ternera'],
+  ['lomo_cerdo', 'cerdo'],
+  ['magro_cerdo', 'cerdo'],
+  ['muslo_pollo', 'pollo'],
+  ['pechuga_pollo', 'pollo'],
+  ['pechuga_pavo', 'pavo'],
+  ['pavo_lonchas', 'pavo'],
+  ['lentejas_secas', 'lentejas'],
+  ['lentejas_cocidas', 'lentejas'],
+  ['garbanzos_cocidos', 'garbanzos'],
+  ['alubias_cocidas', 'alubias'],
+  ['huevos', 'huevos'],
+];
+
+const FISH_SINGLE_WEEK_FAMILIES = new Set([
+  'merluza',
+  'salmon',
+  'bacalao',
+  'dorada',
+  'trucha',
+  'calamares',
+  'gambas',
+  'caballa',
+]);
+
+const MODERATE_FAMILIES = new Set([
+  'atun',
+  'ternera',
+  'cerdo',
+  'lentejas',
+  'garbanzos',
+  'alubias',
+]);
+
+export function getPrimaryIngredientFamily(recipe: Recipe): string {
+  const ingIds = new Set(recipe.ingredients.map((l) => l.ingredientId));
+  for (const [id, family] of PRIMARY_FAMILY_MAP) {
+    if (ingIds.has(id)) return family;
+  }
+  return recipe.proteinGroup;
+}
+
+export function getWeeklyCapForFamily(family: string, daysCount: number): number {
+  const weeks = Math.max(1, Math.ceil(daysCount / 7));
+  if (FISH_SINGLE_WEEK_FAMILIES.has(family)) return weeks;
+  if (MODERATE_FAMILIES.has(family)) return weeks * 2;
+  return weeks * 3;
+}
+
 function deterministicHash(input: string, seed: number): number {
   let h = (2166136261 ^ seed) >>> 0;
   for (let i = 0; i < input.length; i += 1) {
@@ -310,14 +391,26 @@ export function generateMealPlan(params: {
 
   const usedRecipeIds = new Set<string>();
   const proteinGroupsByDay = new Map<number, Set<string>>();
+  const familyCounts = new Map<string, number>();
+  const lastDayUsedByFamily = new Map<string, number>();
 
   // Pre-register locked slots so we don't duplicate their recipes or proteins unnecessarily
   for (const slot of baseSlots) {
     if (slot.enabled && slot.locked && slot.recipeId && RECIPE_BY_ID[slot.recipeId]) {
+      const recipe = RECIPE_BY_ID[slot.recipeId];
       usedRecipeIds.add(slot.recipeId);
       const set = proteinGroupsByDay.get(slot.dayIndex) ?? new Set<string>();
-      set.add(RECIPE_BY_ID[slot.recipeId].proteinGroup);
+      set.add(recipe.proteinGroup);
       proteinGroupsByDay.set(slot.dayIndex, set);
+
+      if (slot.mealType !== 'breakfast') {
+        const family = getPrimaryIngredientFamily(recipe);
+        familyCounts.set(family, (familyCounts.get(family) ?? 0) + 1);
+        const prevDay = lastDayUsedByFamily.get(family);
+        if (prevDay === undefined || slot.dayIndex > prevDay) {
+          lastDayUsedByFamily.set(family, slot.dayIndex);
+        }
+      }
     }
   }
 
@@ -361,7 +454,18 @@ export function generateMealPlan(params: {
 
     // Prefer unused recipes; allow reuse only if daysCount > catalog size
     const freshCandidates = candidates.filter((r) => !usedRecipeIds.has(r.id));
-    const pool = freshCandidates.length > 0 ? freshCandidates : candidates;
+    let pool = freshCandidates.length > 0 ? freshCandidates : candidates;
+
+    // Enforce primary ingredient family cap (e.g. max 1x/week per fish species on lunch/dinner)
+    if (slot.mealType !== 'breakfast') {
+      const withinCap = pool.filter((r) => {
+        const fam = getPrimaryIngredientFamily(r);
+        return (familyCounts.get(fam) ?? 0) < getWeeklyCapForFamily(fam, config.daysCount);
+      });
+      if (withinCap.length > 0) {
+        pool = withinCap;
+      }
+    }
 
     const scored = pool.map((recipe) => {
       const estCost = estimateRecipeCostForServings(
@@ -370,14 +474,27 @@ export function generateMealPlan(params: {
         activeMarkets,
         customPrices
       );
-      const proteinPenalty = dayProteins.has(recipe.proteinGroup) ? 35 : 0;
+      const fam = getPrimaryIngredientFamily(recipe);
+      const famUsed = slot.mealType !== 'breakfast' ? (familyCounts.get(fam) ?? 0) : 0;
+      const lastDay = slot.mealType !== 'breakfast' ? lastDayUsedByFamily.get(fam) : undefined;
+      const consecutiveDayPenalty =
+        lastDay !== undefined && Math.abs(slot.dayIndex - lastDay) <= 1 ? 55 : 0;
+      const familyPenalty = famUsed * 45;
+      const proteinPenalty =
+        slot.mealType !== 'breakfast' && dayProteins.has(recipe.proteinGroup) ? 35 : 0;
       const sharedBonus = recipe.ingredients.reduce(
-        (acc, line) => acc + Math.min(3, ingredientUsageCount.get(line.ingredientId) ?? 0) * 1.4,
+        (acc, line) => acc + Math.min(3, ingredientUsageCount.get(line.ingredientId) ?? 0) * 0.8,
         0
       );
       const jitter = (deterministicHash(`${slot.id}:${recipe.id}`, seed) % 100) / 25;
       // Lower score is better
-      const score = estCost * 0.7 + proteinPenalty - sharedBonus + jitter;
+      const score =
+        estCost * 0.7 +
+        familyPenalty +
+        consecutiveDayPenalty +
+        proteinPenalty -
+        sharedBonus +
+        jitter;
       return { recipe, score };
     });
 
@@ -386,8 +503,13 @@ export function generateMealPlan(params: {
 
     if (chosen) {
       usedRecipeIds.add(chosen.id);
-      dayProteins.add(chosen.proteinGroup);
-      proteinGroupsByDay.set(slot.dayIndex, dayProteins);
+      if (slot.mealType !== 'breakfast') {
+        dayProteins.add(chosen.proteinGroup);
+        proteinGroupsByDay.set(slot.dayIndex, dayProteins);
+        const fam = getPrimaryIngredientFamily(chosen);
+        familyCounts.set(fam, (familyCounts.get(fam) ?? 0) + 1);
+        lastDayUsedByFamily.set(fam, slot.dayIndex);
+      }
       for (const line of chosen.ingredients) {
         ingredientUsageCount.set(
           line.ingredientId,
@@ -453,12 +575,31 @@ export function generateMealPlan(params: {
           .map((s) => s.recipeId as string)
       );
 
+      // Compute primary family usage excluding this slot so budget optimizer never exceeds caps
+      const otherFamilyCounts = new Map<string, number>();
+      if (slot.mealType !== 'breakfast') {
+        for (const s of workingSlots) {
+          if (s.id === slot.id || !s.enabled || s.mealType === 'breakfast' || !s.recipeId) continue;
+          const r = RECIPE_BY_ID[s.recipeId];
+          if (!r) continue;
+          const fam = getPrimaryIngredientFamily(r);
+          otherFamilyCounts.set(fam, (otherFamilyCounts.get(fam) ?? 0) + 1);
+        }
+      }
+
+      const fitsFamilyCap = (r: Recipe) => {
+        if (slot.mealType === 'breakfast') return true;
+        const fam = getPrimaryIngredientFamily(r);
+        return (otherFamilyCounts.get(fam) ?? 0) < getWeeklyCapForFamily(fam, config.daysCount);
+      };
+
       let substitutes = RECIPES.filter(
         (r) =>
           r.id !== slot.recipeId &&
           r.mealTypes.includes(slot.mealType) &&
           requiredStyles.every((st) => r.styles.includes(st)) &&
-          !currentIds.has(r.id)
+          !currentIds.has(r.id) &&
+          fitsFamilyCap(r)
       );
 
       if (substitutes.length === 0 && allowFlexibleStyle) {
@@ -466,7 +607,8 @@ export function generateMealPlan(params: {
           (r) =>
             r.id !== slot.recipeId &&
             r.mealTypes.includes(slot.mealType) &&
-            !currentIds.has(r.id)
+            !currentIds.has(r.id) &&
+            fitsFamilyCap(r)
         );
       }
 
@@ -541,13 +683,41 @@ export function swapSlotRecipe(params: {
       .map((s) => s.recipeId as string)
   );
 
+  const otherFamilyCounts = new Map<string, number>();
+  if (target.mealType !== 'breakfast') {
+    for (const s of slots) {
+      if (s.id === slotId || !s.enabled || s.mealType === 'breakfast' || !s.recipeId) continue;
+      const r = RECIPE_BY_ID[s.recipeId];
+      if (!r) continue;
+      const fam = getPrimaryIngredientFamily(r);
+      otherFamilyCounts.set(fam, (otherFamilyCounts.get(fam) ?? 0) + 1);
+    }
+  }
+
+  const fitsCap = (r: Recipe) => {
+    if (target.mealType === 'breakfast') return true;
+    const fam = getPrimaryIngredientFamily(r);
+    return (otherFamilyCounts.get(fam) ?? 0) < getWeeklyCapForFamily(fam, config.daysCount);
+  };
+
   let pool = RECIPES.filter(
     (r) =>
       r.id !== target.recipeId &&
       r.mealTypes.includes(target.mealType) &&
       requiredStyles.every((st) => r.styles.includes(st)) &&
-      !usedOtherIds.has(r.id)
+      !usedOtherIds.has(r.id) &&
+      fitsCap(r)
   );
+
+  if (pool.length === 0) {
+    pool = RECIPES.filter(
+      (r) =>
+        r.id !== target.recipeId &&
+        r.mealTypes.includes(target.mealType) &&
+        requiredStyles.every((st) => r.styles.includes(st)) &&
+        !usedOtherIds.has(r.id)
+    );
+  }
 
   if (pool.length === 0) {
     pool = RECIPES.filter(

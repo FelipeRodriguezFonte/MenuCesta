@@ -59,6 +59,7 @@ describe('storage', () => {
     );
 
     expect(legacyState.config.defaultStyles).toEqual(['equilibrado']);
+    expect(legacyState.config.includeBreakfast).toBe(false);
     expect(legacyState.slots[0].styleOverrides).toEqual(['rapida']);
   });
 });

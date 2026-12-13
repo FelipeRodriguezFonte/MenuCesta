@@ -2,7 +2,7 @@ export type MealStyle = 'saludable' | 'rapida' | 'con_tiempo';
 
 export type GlobalStyleTag = 'equilibrado' | MealStyle;
 
-export type MealType = 'lunch' | 'dinner';
+export type MealType = 'breakfast' | 'lunch' | 'dinner';
 
 export type Aisle =
   | 'Frutería'
@@ -89,6 +89,7 @@ export interface PlannerConfig {
   defaultServings: number;
   budgetEur: number;
   daysCount: number;
+  includeBreakfast: boolean;
   includeLunch: boolean;
   includeDinner: boolean;
   defaultStyles: GlobalStyleTag[];

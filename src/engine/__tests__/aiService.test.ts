@@ -8,6 +8,7 @@ const config: PlannerConfig = {
   defaultServings: 4,
   budgetEur: 20,
   daysCount: 1,
+  includeBreakfast: false,
   includeLunch: true,
   includeDinner: true,
   defaultStyles: ['equilibrado'],
