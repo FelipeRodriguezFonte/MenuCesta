@@ -60,6 +60,30 @@ describe('storage', () => {
 
     expect(legacyState.config.defaultStyles).toEqual(['equilibrado']);
     expect(legacyState.config.includeBreakfast).toBe(false);
+    expect(legacyState.config.servingsByMealType).toEqual({});
     expect(legacyState.slots[0].styleOverrides).toEqual(['rapida']);
+  });
+
+  it('ADVERSA: sanea servingsByMealType con NaN, 0, negativos, 999 o claves inválidas', () => {
+    const dirtyState = hydrateStateFromRaw(
+      JSON.stringify({
+        version: 1,
+        config: {
+          defaultServings: 4,
+          servingsByMealType: {
+            breakfast: 0,
+            lunch: -3,
+            dinner: 999,
+            snack: 5,
+            extra: null,
+          },
+          selectedSupermarketIds: ['mercadona'],
+        },
+      })
+    );
+
+    expect(dirtyState.config.servingsByMealType).toEqual({
+      dinner: 20, // clamped to max 20; 0 and -3 dropped cleanly
+    });
   });
 });

@@ -17,9 +17,12 @@ import { getIngredientPackPrice, roundMoney } from './pricing';
 import {
   buildShoppingList,
   clampServings,
+  getDefaultServingsForMealType,
   getEffectiveServingsForSlot,
   resolveActiveSupermarkets,
 } from './shoppingListEngine';
+
+export { getDefaultServingsForMealType };
 
 const DAY_NAMES = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
@@ -116,6 +119,16 @@ export function normalizeConfig(
 
   const defaultStyles = normalizeGlobalStyleTags(raw?.defaultStyles, raw?.defaultStyle);
 
+  const servingsByMealType: Partial<Record<MealType, number>> = {};
+  if (raw?.servingsByMealType && typeof raw.servingsByMealType === 'object') {
+    for (const key of ['breakfast', 'lunch', 'dinner'] as const) {
+      const val = (raw.servingsByMealType as Record<string, unknown>)[key];
+      if (typeof val === 'number' && Number.isFinite(val) && val >= 1) {
+        servingsByMealType[key] = clampServings(val, defaultServings);
+      }
+    }
+  }
+
   const strategy = raw?.strategy === 'convenient' ? 'convenient' : 'cheapest';
   const selectedSupermarketIds = Array.isArray(raw?.selectedSupermarketIds)
     ? raw.selectedSupermarketIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
@@ -123,6 +136,7 @@ export function normalizeConfig(
 
   return {
     defaultServings,
+    servingsByMealType,
     budgetEur,
     daysCount,
     includeBreakfast,

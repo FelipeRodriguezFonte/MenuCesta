@@ -647,6 +647,55 @@ dialog::backdrop {
   font-size: 0.84rem;
 }
 
+.meal-servings-section {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.meal-servings-heading {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.meal-servings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .meal-servings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.meal-serving-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.42rem 0.58rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.meal-serving-inactive {
+  opacity: 0.55;
+}
+
+.meal-serving-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 .input {
   width: 100%;
   border: 1px solid var(--border);

@@ -7,6 +7,7 @@ import type {
   ItemStateOverride,
   ManualShoppingItemInput,
   MealSlot,
+  MealType,
   PlannerConfig,
   Recipe,
   ShoppingItem,
@@ -38,12 +39,60 @@ export function clampServings(value: number | null | undefined, fallback = 4): n
   return Math.min(20, Math.max(1, base));
 }
 
-export function getEffectiveServingsForSlot(slot: MealSlot, config: PlannerConfig): number {
+export function getDefaultServingsForMealType(
+  mealType: MealType,
+  config: PlannerConfig
+): number {
   const defaultServings = clampServings(config.defaultServings, 4);
-  if (slot.servingsOverride === null || slot.servingsOverride === undefined) {
-    return defaultServings;
+  const byType = config.servingsByMealType?.[mealType];
+  if (typeof byType === 'number' && Number.isFinite(byType) && byType >= 1) {
+    return clampServings(byType, defaultServings);
   }
-  return clampServings(slot.servingsOverride, defaultServings);
+  return defaultServings;
+}
+
+export function getEffectiveServingsForSlot(slot: MealSlot, config: PlannerConfig): number {
+  const turnDefault = getDefaultServingsForMealType(slot.mealType, config);
+  if (slot.servingsOverride === null || slot.servingsOverride === undefined) {
+    return turnDefault;
+  }
+  return clampServings(slot.servingsOverride, turnDefault);
+}
+
+export function formatDefaultServingsSummary(config: PlannerConfig): string {
+  const active: Array<{ type: MealType; icon: string; count: number }> = [];
+  if (config.includeBreakfast) {
+    active.push({
+      type: 'breakfast',
+      icon: '☕',
+      count: getDefaultServingsForMealType('breakfast', config),
+    });
+  }
+  if (config.includeLunch) {
+    active.push({
+      type: 'lunch',
+      icon: '☀️',
+      count: getDefaultServingsForMealType('lunch', config),
+    });
+  }
+  if (config.includeDinner) {
+    active.push({
+      type: 'dinner',
+      icon: '🌙',
+      count: getDefaultServingsForMealType('dinner', config),
+    });
+  }
+
+  if (active.length === 0) {
+    return `${clampServings(config.defaultServings, 4)} pers.`;
+  }
+
+  const first = active[0].count;
+  if (active.every((a) => a.count === first)) {
+    return `${first} pers.`;
+  }
+
+  return active.map((a) => `${a.icon}${a.count}`).join(' · ');
 }
 
 export function resolveActiveSupermarkets(

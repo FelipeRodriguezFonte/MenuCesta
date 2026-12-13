@@ -16,7 +16,11 @@ import {
   Utensils,
   Zap,
 } from 'lucide-react';
-import type { AIConfig, GlobalStyleTag, PlannerConfig, Supermarket } from '../types';
+import type { AIConfig, GlobalStyleTag, MealType, PlannerConfig, Supermarket } from '../types';
+import {
+  formatDefaultServingsSummary,
+  getDefaultServingsForMealType,
+} from '../engine/shoppingListEngine';
 
 interface SetupViewProps {
   config: PlannerConfig;
@@ -91,15 +95,36 @@ export function SetupView({
 }: SetupViewProps) {
   const [newMarketName, setNewMarketName] = useState('');
 
+  const breakfastServings = getDefaultServingsForMealType('breakfast', config);
+  const lunchServings = getDefaultServingsForMealType('lunch', config);
+  const dinnerServings = getDefaultServingsForMealType('dinner', config);
+
   const turnsPerDay =
     (config.includeBreakfast ? 1 : 0) +
     (config.includeLunch ? 1 : 0) +
     (config.includeDinner ? 1 : 0);
   const totalMeals = config.daysCount * turnsPerDay;
-  const costPerPersonMeal =
-    totalMeals > 0 && config.defaultServings > 0
-      ? config.budgetEur / (totalMeals * config.defaultServings)
-      : 0;
+  const dailyPortions =
+    (config.includeBreakfast ? breakfastServings : 0) +
+    (config.includeLunch ? lunchServings : 0) +
+    (config.includeDinner ? dinnerServings : 0);
+  const totalPortions = config.daysCount * dailyPortions;
+  const costPerPersonMeal = totalPortions > 0 ? config.budgetEur / totalPortions : 0;
+
+  const hasPerTurnOverride =
+    breakfastServings !== config.defaultServings ||
+    lunchServings !== config.defaultServings ||
+    dinnerServings !== config.defaultServings;
+
+  const handleSetTurnServings = (type: MealType, nextVal: number) => {
+    const clamped = Math.min(20, Math.max(1, nextVal));
+    onUpdateConfig({
+      servingsByMealType: {
+        ...config.servingsByMealType,
+        [type]: clamped,
+      },
+    });
+  };
 
   const selectedMarkets = supermarkets.filter((m) =>
     config.selectedSupermarketIds.includes(m.id)
@@ -125,7 +150,7 @@ export function SetupView({
         </div>
         <div className="hero-pills">
           <span className="hero-pill">
-            <Users size={14} /> {config.defaultServings} pers.
+            <Users size={14} /> {formatDefaultServingsSummary(config)}
           </span>
           <span className="hero-pill">
             <Euro size={14} /> {config.budgetEur.toFixed(0)} €
@@ -152,7 +177,7 @@ export function SetupView({
               <div>
                 <h2 className="card-title">Comensales por defecto</h2>
                 <p className="card-desc">
-                  4 personas por defecto. Ajustable luego en cada desayuno, comida o cena.
+                  4 por defecto para todo, o distinto según sea desayuno, comida o cena.
                 </p>
               </div>
             </div>
@@ -162,7 +187,10 @@ export function SetupView({
                 className="stepper-btn"
                 aria-label="Restar comensal"
                 onClick={() =>
-                  onUpdateConfig({ defaultServings: Math.max(1, config.defaultServings - 1) })
+                  onUpdateConfig({
+                    defaultServings: Math.max(1, config.defaultServings - 1),
+                    servingsByMealType: {},
+                  })
                 }
               >
                 −
@@ -173,25 +201,107 @@ export function SetupView({
                 className="stepper-btn"
                 aria-label="Sumar comensal"
                 onClick={() =>
-                  onUpdateConfig({ defaultServings: Math.min(20, config.defaultServings + 1) })
+                  onUpdateConfig({
+                    defaultServings: Math.min(20, config.defaultServings + 1),
+                    servingsByMealType: {},
+                  })
                 }
               >
                 +
               </button>
             </div>
           </div>
+
           <div className="chip-group">
             {[2, 4, 6, 8].map((n) => (
               <button
                 key={n}
                 type="button"
                 className="chip"
-                aria-pressed={config.defaultServings === n}
-                onClick={() => onUpdateConfig({ defaultServings: n })}
+                aria-pressed={!hasPerTurnOverride && config.defaultServings === n}
+                onClick={() =>
+                  onUpdateConfig({ defaultServings: n, servingsByMealType: {} })
+                }
               >
                 {n} personas
               </button>
             ))}
+            {hasPerTurnOverride && (
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => onUpdateConfig({ servingsByMealType: {} })}
+              >
+                Igualar todos a {config.defaultServings}
+              </button>
+            )}
+          </div>
+
+          <div className="meal-servings-section">
+            <span className="meal-servings-heading">O ajusta por turno:</span>
+            <div className="meal-servings-grid">
+              {(
+                [
+                  {
+                    type: 'breakfast' as const,
+                    label: 'Desayuno',
+                    active: config.includeBreakfast,
+                    value: breakfastServings,
+                    icon: Coffee,
+                  },
+                  {
+                    type: 'lunch' as const,
+                    label: 'Comida',
+                    active: config.includeLunch,
+                    value: lunchServings,
+                    icon: Sun,
+                  },
+                  {
+                    type: 'dinner' as const,
+                    label: 'Cena',
+                    active: config.includeDinner,
+                    value: dinnerServings,
+                    icon: Moon,
+                  },
+                ] as const
+              ).map((row) => {
+                const Icon = row.icon;
+                return (
+                  <div
+                    key={row.type}
+                    className={`meal-serving-row ${row.active ? '' : 'meal-serving-inactive'}`}
+                  >
+                    <span className="meal-serving-label">
+                      <Icon size={14} />
+                      {row.label}
+                    </span>
+                    <div
+                      className="stepper stepper-sm"
+                      role="group"
+                      aria-label={`Comensales por defecto en ${row.label}`}
+                    >
+                      <button
+                        type="button"
+                        className="stepper-btn"
+                        aria-label={`Restar comensal en ${row.label}`}
+                        onClick={() => handleSetTurnServings(row.type, row.value - 1)}
+                      >
+                        −
+                      </button>
+                      <span className="stepper-val">{row.value}</span>
+                      <button
+                        type="button"
+                        className="stepper-btn"
+                        aria-label={`Sumar comensal en ${row.label}`}
+                        onClick={() => handleSetTurnServings(row.type, row.value + 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -205,7 +315,7 @@ export function SetupView({
               <div>
                 <h2 className="card-title">Presupuesto total</h2>
                 <p className="card-desc">
-                  Sale a ~{costPerPersonMeal.toFixed(2)} € por persona y turno ({totalMeals} turnos).
+                  Sale a ~{costPerPersonMeal.toFixed(2)} € por ración ({totalPortions} raciones).
                 </p>
               </div>
             </div>

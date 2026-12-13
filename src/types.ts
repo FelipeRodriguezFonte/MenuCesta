@@ -87,6 +87,7 @@ export interface MealSlot {
 
 export interface PlannerConfig {
   defaultServings: number;
+  servingsByMealType?: Partial<Record<MealType, number>>;
   budgetEur: number;
   daysCount: number;
   includeBreakfast: boolean;

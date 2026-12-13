@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   estimateRecipeCostForServings,
+  getDefaultServingsForMealType,
   getEffectiveServings,
   getEffectiveStyles,
   normalizeMealStyles,
@@ -208,10 +209,11 @@ export function MenuView({
                 const recipe = slot.recipeId ? RECIPE_BY_ID[slot.recipeId] : null;
                 const custom = slot.customMeal;
                 const servings = getEffectiveServings(slot, config);
+                const turnDefaultServings = getDefaultServingsForMealType(slot.mealType, config);
                 const effectiveStyles = getEffectiveStyles(slot, config);
                 const displayStyles = recipe?.styles ?? custom?.styles ?? effectiveStyles;
                 const isCustomServings =
-                  slot.servingsOverride !== null && slot.servingsOverride !== config.defaultServings;
+                  slot.servingsOverride !== null && slot.servingsOverride !== turnDefaultServings;
 
                 const estCost = recipe
                   ? estimateRecipeCostForServings(recipe, servings, activeMarkets, customPrices)
@@ -306,12 +308,12 @@ export function MenuView({
                               type="button"
                               className="badge badge-warm"
                               style={{ border: 0, cursor: 'pointer' }}
-                              title="Volver al número por defecto"
+                              title="Volver al número por defecto de este turno"
                               onClick={() =>
                                 onUpdateSlot(slot.id, (s) => ({ ...s, servingsOverride: null }))
                               }
                             >
-                              {servings}p (volver a {config.defaultServings}p)
+                              {servings}p (volver a {turnDefaultServings}p)
                             </button>
                           )}
 

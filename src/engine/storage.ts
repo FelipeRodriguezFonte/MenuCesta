@@ -15,6 +15,7 @@ export const CURRENT_VERSION = 1;
 export function createInitialState(): AppState {
   const config: PlannerConfig = {
     defaultServings: 4,
+    servingsByMealType: {},
     budgetEur: 85,
     daysCount: 7,
     includeBreakfast: false,

@@ -170,4 +170,66 @@ describe('shoppingListEngine', () => {
       2
     );
   });
+
+  it('escala cantidades exactamente según servingsByMealType (2 desayuno, 1 comida, 4 cena)', () => {
+    const multiConfig: PlannerConfig = {
+      ...baseConfig,
+      daysCount: 1,
+      includeBreakfast: true,
+      includeLunch: true,
+      includeDinner: true,
+      defaultServings: 4,
+      servingsByMealType: {
+        breakfast: 2,
+        lunch: 1,
+        dinner: 4,
+      },
+    };
+
+    const slots: MealSlot[] = [
+      {
+        id: '0_breakfast',
+        dayIndex: 0,
+        dayLabel: 'Lunes',
+        mealType: 'breakfast',
+        enabled: true,
+        servingsOverride: null,
+        styleOverrides: null,
+        locked: false,
+        recipeId: 'tostada_integral_aguacate_huevo', // 1 huevo/p * 2 = 2
+      },
+      {
+        id: '0_lunch',
+        dayIndex: 0,
+        dayLabel: 'Lunes',
+        mealType: 'lunch',
+        enabled: true,
+        servingsOverride: null,
+        styleOverrides: null,
+        locked: false,
+        recipeId: 'arroz_cubana_rapido', // 2 huevos/p * 1 = 2
+      },
+      {
+        id: '0_dinner',
+        dayIndex: 0,
+        dayLabel: 'Lunes',
+        mealType: 'dinner',
+        enabled: true,
+        servingsOverride: null,
+        styleOverrides: null,
+        locked: false,
+        recipeId: 'tortilla_calabacin_cebolla', // 2 huevos/p * 4 = 8
+      },
+    ];
+
+    const res = buildShoppingList({
+      slots,
+      config: multiConfig,
+      supermarkets: DEFAULT_SUPERMARKETS,
+    });
+
+    const huevos = res.items.find((i) => i.ingredientId === 'huevos');
+    expect(huevos).toBeDefined();
+    expect(huevos?.neededAmount).toBe(12); // 2 + 2 + 8
+  });
 });

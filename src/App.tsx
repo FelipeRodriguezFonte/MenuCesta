@@ -25,6 +25,7 @@ import {
 } from './engine/plannerEngine';
 import {
   buildShoppingList,
+  formatDefaultServingsSummary,
   resolveActiveSupermarkets,
 } from './engine/shoppingListEngine';
 import { createInitialState, loadAppState, saveAppState } from './engine/storage';
@@ -401,7 +402,7 @@ export function App() {
             <div>
               <h1 className="brand-name">MenuCesta</h1>
               <p className="brand-sub">
-                {state.config.defaultServings} pers. por defecto ·{' '}
+                {formatDefaultServingsSummary(state.config)} ·{' '}
                 {shoppingResult.audit.payablePackTotal.toFixed(2)} € /{' '}
                 {state.config.budgetEur.toFixed(0)} €
               </p>

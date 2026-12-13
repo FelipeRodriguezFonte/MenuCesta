@@ -238,4 +238,41 @@ describe('plannerEngine', () => {
     expect(Number.isNaN(res.audit.payablePackTotal)).toBe(false);
     expect(res.items.length).toBeGreaterThan(0);
   });
+
+  it('permite definir comensales por defecto distintos en desayuno (2), comida (1) y cena (4) más override puntual (6)', () => {
+    const perTurnConfig: PlannerConfig = {
+      ...baseConfig,
+      includeBreakfast: true,
+      servingsByMealType: {
+        breakfast: 2,
+        lunch: 1,
+        dinner: 4,
+      },
+    };
+
+    const res = generateMealPlan({
+      config: perTurnConfig,
+      supermarkets: DEFAULT_SUPERMARKETS,
+      seed: 2,
+    });
+
+    // Override Saturday dinner (dayIndex 5, dinner) to 6 people
+    const satDinnerIdx = res.slots.findIndex(
+      (s) => s.dayIndex === 5 && s.mealType === 'dinner'
+    );
+    expect(satDinnerIdx).toBeGreaterThan(-1);
+    res.slots[satDinnerIdx] = { ...res.slots[satDinnerIdx], servingsOverride: 6 };
+
+    for (const slot of res.slots) {
+      if (slot.dayIndex === 5 && slot.mealType === 'dinner') {
+        expect(getEffectiveServings(slot, perTurnConfig)).toBe(6);
+      } else if (slot.mealType === 'breakfast') {
+        expect(getEffectiveServings(slot, perTurnConfig)).toBe(2);
+      } else if (slot.mealType === 'lunch') {
+        expect(getEffectiveServings(slot, perTurnConfig)).toBe(1);
+      } else {
+        expect(getEffectiveServings(slot, perTurnConfig)).toBe(4);
+      }
+    }
+  });
 });
